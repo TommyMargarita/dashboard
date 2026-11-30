@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c2433">
+  <title>Album Admin | Tommy Margarita</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="css/photos.css">
+</head>
+<body class="photos-page">
+  <header class="site-header"><a class="brand-mini" href="../">TOMMY MARGARITA</a><a class="header-link" href="./">Photo albums</a></header>
+  <main class="photos-main admin-main">
+    <a class="back-link" href="./">← Photo albums</a>
+    <section id="login-panel" class="unlock-panel"><p class="eyebrow">OWNER ACCESS</p><h1>Album admin</h1><p class="intro">Sign in to create albums and manage the photos you share.</p>
+      <form id="login-form" class="stack-form"><label for="admin-password">Administrator password</label><input id="admin-password" type="password" autocomplete="current-password" required><button class="button" type="submit">Sign in</button></form><p id="login-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="admin-panel" hidden>
+      <div class="gallery-heading"><div><p class="eyebrow">OWNER ACCESS</p><h1>Your albums</h1></div><button id="logout-button" class="quiet-button" type="button">Sign out</button></div>
+      <form id="create-form" class="admin-card stack-form"><h2>Create an album</h2><label for="new-title">Album title</label><input id="new-title" maxlength="120" required><label for="new-description">Description (optional)</label><textarea id="new-description" maxlength="1000" rows="3"></textarea><label for="new-password">Album password</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required><p class="form-help">Share this password with visitors out of band. Use at least 8 characters.</p><button class="button" type="submit">Create album</button></form>
+      <p id="admin-status" class="status" role="status" aria-live="polite"></p><div id="admin-albums" class="admin-albums"></div>
+    </section>
+  </main>
+  <footer><div class="footer-brand">TOMMY MARGARITA</div><p>NO BAD DAYS. STRONG DRINKS. CLOSE PEOPLE.</p></footer>
+  <script src="js/config.js"></script><script src="js/admin.js"></script>
+</body>
+</html>
