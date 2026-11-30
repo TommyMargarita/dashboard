@@ -77,7 +77,7 @@ function sessionCookie(token: string, name: string, maxAge = SESSION_SECONDS): s
 }
 
 async function derivePassword(password: string, salt: Uint8Array): Promise<string> {
-  const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const key = await crypto.subtle.importKey("raw", enc.encode(password), { name: "PBKDF2" }, false, ["deriveBits"]);
   const saltBuffer = new ArrayBuffer(salt.byteLength); new Uint8Array(saltBuffer).set(salt);
   const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: saltBuffer, iterations: PBKDF2_ITERATIONS, hash: "SHA-256" }, key, 256);
   return b64url(new Uint8Array(bits));
