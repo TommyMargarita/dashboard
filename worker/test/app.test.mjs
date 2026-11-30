@@ -139,7 +139,7 @@ test("D1 migrations create the local schema and preserve existing tables on reap
   const compatibility = readFileSync(new URL("../migrations/0002_photo_sharing_columns.sql", import.meta.url), "utf8");
   db.exec(initial); db.exec(additional);
   db.exec("INSERT INTO albums (id, slug, title, password_hash, created_at) VALUES ('a1', 'test', 'Test album', 'hash', '2026-01-01T00:00:00Z')");
-  db.exec("INSERT INTO photos (id, album_id, filename, object_key, content_type, size, created_at) VALUES ('p1', 'a1', 'original.jpg', 'albums/a1/p1/original.jpg', 'image/jpeg', 123, '2026-01-01T00:00:00Z')");
+  db.exec("INSERT INTO photos (id, album_id, filename, object_key, content_type, file_size, uploaded_at) VALUES ('p1', 'a1', 'original.jpg', 'albums/a1/p1/original.jpg', 'image/jpeg', 123, '2026-01-01T00:00:00Z')");
   db.exec(compatibility);
   db.exec(initial); db.exec(additional);
   const names = db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map((row) => row.name);
