@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c2433">
+  <meta name="description" content="View and download a private Tommy Margarita photo album.">
+  <title>Private Album | Tommy Margarita</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/photos.css">
+</head>
+<body class="photos-page">
+  <header class="site-header"><a class="brand-mini" href="../">TOMMY MARGARITA</a><a class="header-link" href="./">All albums</a></header>
+  <main class="photos-main album-main">
+    <a class="back-link" href="./">← All albums</a>
+    <section id="unlock-panel" class="unlock-panel">
+      <p class="eyebrow">A PRIVATE ALBUM</p><h1 id="album-title">Enter the password</h1>
+      <p class="intro">This album is shared privately. Enter the password you received from the album owner.</p>
+      <form id="unlock-form" class="stack-form"><label for="album-password">Album password</label><input id="album-password" type="password" autocomplete="current-password" required><button class="button" type="submit">Open album</button></form>
+      <p id="unlock-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="gallery-panel" hidden>
+      <div class="gallery-heading"><div><p class="eyebrow">THE GOOD DAYS</p><h1 id="gallery-title"></h1><p id="gallery-description" class="intro"></p></div><button id="zip-button" class="button" type="button">Download album ZIP</button></div>
+      <p id="gallery-status" class="status" role="status" aria-live="polite"></p>
+      <div id="photo-grid" class="photo-grid"></div>
+    </section>
+  </main>
+  <footer><div class="footer-brand">TOMMY MARGARITA</div><p>NO BAD DAYS. STRONG DRINKS. CLOSE PEOPLE.</p></footer>
+  <script src="js/config.js"></script><script type="module" src="js/gallery.js"></script>
+</body>
+</html>

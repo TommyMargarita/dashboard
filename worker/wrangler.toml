@@ -1,0 +1,17 @@
+name = "black-cloud-10f9"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://tommymargarita.com"
+
+[[r2_buckets]]
+binding = "PHOTO_BUCKET"
+bucket_name = "tommy-margarita-photos"
+
+[[d1_databases]]
+binding = "PHOTO_DB"
+database_name = "tommy-margarita-photos-db"
+database_id = "REPLACE_WITH_EXISTING_D1_DATABASE_ID"
+migrations_dir = "migrations"
