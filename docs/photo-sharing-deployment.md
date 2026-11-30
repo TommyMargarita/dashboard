@@ -19,10 +19,10 @@ I inspected the configured production database with read-only `PRAGMA table_info
 
 ```sql
 -- albums: id, slug, title, description, password_hash, created_at
--- photos: id, album_id, filename, object_key, content_type, size, created_at
+-- photos: id, album_id, filename, object_key, content_type, file_size, uploaded_at
 ```
 
-The Worker needs per-album password salts and session-version timestamps, plus normalized photo filename and size fields. Migration `0002_photo_sharing_columns.sql` adds those fields and copies `filename`/`size` into `original_filename`/`byte_size`; it does not drop or replace existing data. The inspected tables are empty, so there are no existing album passwords to migrate.
+The Worker needs per-album password salts and session-version timestamps, plus normalized photo filename, size, and timestamp fields. Migration `0002_photo_sharing_columns.sql` adds those fields and copies `filename`/`file_size`/`uploaded_at` into `original_filename`/`byte_size`/`created_at`; it does not drop or replace existing data. The inspected tables are empty, so there are no existing album passwords to migrate.
 
 If albums are created before applying migration `0002`, stop and review their password hashes before continuing: old rows have no salt, so those passwords cannot be carried forward automatically.
 
