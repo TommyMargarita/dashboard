@@ -13,5 +13,5 @@ bucket_name = "tommy-margarita-photos"
 [[d1_databases]]
 binding = "PHOTO_DB"
 database_name = "tommy-margarita-photos-db"
-database_id = "REPLACE_WITH_EXISTING_D1_DATABASE_ID"
+database_id = "b6d9e57b-d9ab-4f57-9542-a61bc7e6edb7"
 migrations_dir = "migrations"
