@@ -103,12 +103,13 @@ document.getElementById("logout-button").addEventListener("click", async () => {
 });
 
 document.getElementById("create-form").addEventListener("submit", async (event) => {
-  event.preventDefault(); const button = event.currentTarget.querySelector("button"); button.disabled = true;
+  event.preventDefault(); const form = event.currentTarget; const button = form.querySelector("button"); button.disabled = true;
   try {
     const response = await apiFetch("/api/admin/albums", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: document.getElementById("new-title").value, description: document.getElementById("new-description").value, password: document.getElementById("new-password").value }) });
-    const album = await response.json(); event.currentTarget.reset(); setStatus("admin-status", "Album created. Share link: " + new URL("album.html?album=" + encodeURIComponent(album.slug), location.href).href + " — send its password separately."); await loadAlbums();
+    const album = await response.json(); form.reset(); setStatus("admin-status", "Album created. Share link: " + new URL("album.html?album=" + encodeURIComponent(album.slug), location.href).href + " — send its password separately."); await loadAlbums();
   } catch (error) { setStatus("admin-status", error.message, true); }
   finally { button.disabled = false; }
 });
 
 apiFetch("/api/admin/albums").then(() => { showAdmin(); return loadAlbums(); }).catch(() => showLogin());
+
