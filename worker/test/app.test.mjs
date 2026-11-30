@@ -7,12 +7,9 @@ import worker from "../src/index.ts";
 class LocalD1 {
   db = new DatabaseSync(":memory:");
   constructor() {
-    this.db.exec(`
-      CREATE TABLE albums (id TEXT PRIMARY KEY, slug TEXT UNIQUE, title TEXT, description TEXT, password_hash TEXT, password_salt TEXT, created_at TEXT, updated_at TEXT);
-      CREATE TABLE photos (id TEXT PRIMARY KEY, album_id TEXT, object_key TEXT, original_filename TEXT, content_type TEXT, byte_size INTEGER, created_at TEXT);
-      CREATE TABLE auth_attempts (key TEXT PRIMARY KEY, window_started INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0);
-      CREATE TABLE admin_audit_log (id TEXT PRIMARY KEY, actor TEXT, action TEXT, album_id TEXT, photo_id TEXT, created_at TEXT);
-    `);
+    for (const migration of ["0000_initial.sql", "0001_auth_attempts.sql", "0002_photo_sharing_columns.sql"]) {
+      this.db.exec(readFileSync(new URL("../migrations/" + migration, import.meta.url), "utf8"));
+    }
   }
   prepare(sql) {
     let values = [];
@@ -139,8 +136,18 @@ test("D1 migrations create the local schema and preserve existing tables on reap
   const db = new DatabaseSync(":memory:");
   const initial = readFileSync(new URL("../migrations/0000_initial.sql", import.meta.url), "utf8");
   const additional = readFileSync(new URL("../migrations/0001_auth_attempts.sql", import.meta.url), "utf8");
-  db.exec(initial); db.exec(additional); db.exec(initial); db.exec(additional);
+  const compatibility = readFileSync(new URL("../migrations/0002_photo_sharing_columns.sql", import.meta.url), "utf8");
+  db.exec(initial); db.exec(additional);
+  db.exec("INSERT INTO albums (id, slug, title, password_hash, created_at) VALUES ('a1', 'test', 'Test album', 'hash', '2026-01-01T00:00:00Z')");
+  db.exec("INSERT INTO photos (id, album_id, filename, object_key, content_type, size, created_at) VALUES ('p1', 'a1', 'original.jpg', 'albums/a1/p1/original.jpg', 'image/jpeg', 123, '2026-01-01T00:00:00Z')");
+  db.exec(compatibility);
+  db.exec(initial); db.exec(additional);
   const names = db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map((row) => row.name);
   assert.deepEqual(names, ["admin_audit_log", "albums", "auth_attempts", "photos"]);
   assert.equal(db.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name='idx_photos_album_id'").get().name, "idx_photos_album_id");
+  const migratedPhoto = db.prepare("SELECT original_filename, byte_size FROM photos WHERE id='p1'").get();
+  assert.equal(migratedPhoto.original_filename, "original.jpg");
+  assert.equal(migratedPhoto.byte_size, 123);
+  assert.equal(db.prepare("SELECT updated_at FROM albums WHERE id='a1'").get().updated_at, "2026-01-01T00:00:00Z");
 });
+
