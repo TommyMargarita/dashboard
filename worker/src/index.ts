@@ -8,7 +8,8 @@ interface Env {
 
 const SESSION_SECONDS = 8 * 60 * 60;
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
-const PBKDF2_ITERATIONS = 210_000;
+// Cloudflare Workers rejects PBKDF2 derivations above 100,000 iterations.
+const PBKDF2_ITERATIONS = 100_000;
 const enc = new TextEncoder();
 
 function json(data: unknown, status = 200, headers: HeadersInit = {}) {
@@ -352,4 +353,5 @@ export default {
     }
   }
 };
+
 
