@@ -336,7 +336,7 @@ async function uploadPhoto(request: Request, env: Env, albumId: string): Promise
   await env.PHOTO_BUCKET.put(key, bytes, { httpMetadata: { contentType: detected }, customMetadata: { originalFilename: filename } });
   const now = new Date().toISOString();
   try {
-    await env.PHOTO_DB.prepare("INSERT INTO photos (id, album_id, filename, object_key, original_filename, content_type, size, byte_size, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, albumId, filename, key, filename, detected, bytes.length, bytes.length, now).run();
+    await env.PHOTO_DB.prepare("INSERT INTO photos (id, album_id, filename, object_key, original_filename, content_type, file_size, byte_size, uploaded_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, albumId, filename, key, filename, detected, bytes.length, bytes.length, now, now).run();
     await env.PHOTO_DB.prepare("INSERT INTO admin_audit_log (id, actor, action, album_id, photo_id, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(crypto.randomUUID(), "admin", "upload_photo", albumId, id, now).run();
   } catch (error) { await env.PHOTO_BUCKET.delete(key); await env.PHOTO_DB.prepare("DELETE FROM photos WHERE id = ?").bind(id).run(); throw error; }
   return json({ id, filename, content_type: detected, byte_size: bytes.length }, 201);
